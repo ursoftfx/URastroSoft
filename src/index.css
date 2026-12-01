@@ -280,4 +280,20 @@
   .pill-g4 .pill-label { background: linear-gradient(135deg, hsl(280 55% 40%), hsl(330 65% 50%)); }
   .pill-g5 .pill-label { background: linear-gradient(135deg, hsl(200 75% 35%), hsl(190 70% 48%)); }
   .pill-btn[aria-pressed="true"] { box-shadow: 0 0 0 3px hsl(var(--gold) / 0.7), 0 10px 24px -8px hsl(var(--maroon) / 0.5); }
+
+  .home-tool {
+    @apply flex h-full min-h-[68px] w-full items-center justify-start gap-2 whitespace-normal rounded-md border border-border/60 px-2.5 py-2 text-left shadow-soft transition-transform duration-200;
+  }
+  .home-tool:hover { transform: translateY(-2px); box-shadow: var(--shadow-gold); }
+  .home-tool-icon {
+    @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-background/15;
+  }
+  .home-tool-label { @apply flex min-w-0 flex-col gap-0.5; }
+  .home-tool-title { @apply text-sm font-bold leading-tight; }
+  .home-tool-subtitle { @apply text-sm leading-tight opacity-80; }
+  .home-tool-tone-1 { background: var(--gradient-royal); color: hsl(var(--primary-foreground)); }
+  .home-tool-tone-2 { background: var(--gradient-gold); color: hsl(var(--ink)); }
+  .home-tool-tone-3 { background-color: hsl(var(--secondary)); color: hsl(var(--secondary-foreground)); }
+  .home-tool-tone-4 { background-color: hsl(var(--accent)); color: hsl(var(--accent-foreground)); }
+  .home-tool-tone-5 { background-color: hsl(var(--card)); color: hsl(var(--card-foreground)); }
 }

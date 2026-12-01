@@ -27,6 +27,7 @@ import { TharaQuickTable } from "@/components/TharaQuickTable";
 import { JamakkolChart } from "@/components/JamakkolChart";
 import { DashaTreeList } from "@/components/DashaTreeList";
 import { useAuth } from "@/hooks/useAuth";
+import homeDeity from "@/assets/amman-home-deity.png";
 
 const REPORT_TABS = [
   { key: "pro", label: "Professional PDF" },
@@ -43,6 +44,27 @@ const REPORT_TABS = [
 type ReportView = (typeof REPORT_TABS)[number]["key"];
 
 const TAB_ICONS = [FileText, LayoutList, ScrollText, Baby, Star, CalendarDays, Sparkles, Flame, BookOpen];
+
+const HOME_TOOLS = [
+  { to: "/jathagam", label: "ஜாதகம் உருவாக்கு", en: "Create Horoscope", icon: FileText },
+  { to: "/jathagam?tab=detailed", label: "ஜாதக பலன்", en: "Horoscope Report", icon: LayoutList },
+  { to: "/jathagam?tab=dasa", label: "தசா பலன்", en: "Dasa & Bhukti", icon: CalendarDays },
+  { to: "/gochara", label: "கோச்சார பலன்", en: "Transit Results", icon: Sun },
+  { to: "/porutham", label: "திருமண பொருத்தம்", en: "Marriage Matching", icon: Heart },
+  { to: "/panchangam", label: "தினசரி பஞ்சாங்கம்", en: "Daily Panchangam", icon: CalendarDays },
+  { to: "#jamakkol", label: "ஜாமக்கோள் பிரசன்னம்", en: "Jamakkol Prasannam", icon: Clock, anchor: true },
+  { to: "/bhrigu-nandi-nadi", label: "பிருகு நந்தி நாடி", en: "Bhrigu Nandi Nadi", icon: ScrollText },
+  { to: "/nakshatra-karma", label: "108 நட்சத்திர கர்மம்", en: "Nakshatra Karma", icon: Sparkles },
+  { to: "/panchanga-deities", label: "பஞ்சாங்க அதிதேவதைகள்", en: "Panchanga Deities", icon: Flame },
+  { to: "/jathagam?tab=thara", label: "தாரா அட்டவணை", en: "Thara Palan", icon: Star },
+  { to: "/jathagam?tab=dhanishta", label: "தனிஷ்ட பஞ்சமி", en: "Dhanishta Panchami", icon: Sparkles },
+  { to: "/jathagam?tab=ruthu", label: "ருது ஜாதகம்", en: "Ruthu Horoscope", icon: Flame },
+  { to: "/jathagam?tab=pro", label: "தொழில்முறை PDF", en: "Professional Report", icon: FileText },
+  { to: "/jathagam?tab=onepage", label: "ஒரு பக்க அறிக்கை", en: "One-page Report", icon: Printer },
+  { to: "/jathagam?tab=babynames", label: "குழந்தை பெயர்கள்", en: "Names & Numerology", icon: Baby },
+  { to: "/articles", label: "ஜோதிடக் கட்டுரைகள்", en: "Astrology Articles", icon: BookOpen },
+  { to: "/about", label: "எங்களைப் பற்றி", en: "About AMMAN SOFTWARES", icon: Star },
+];
 
 const Index = () => {
   const { isAdmin } = useAuth();
@@ -236,100 +258,102 @@ const Index = () => {
         ]}
       />
       {/* Decorative background */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] rounded-full bg-gradient-gold opacity-[0.04] blur-3xl" />
-        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-maroon opacity-[0.05] blur-3xl" />
-      </div>
-
-      <div className="relative max-w-5xl mx-auto px-4 py-10 md:py-16">
+      <div className="relative max-w-[1440px] mx-auto px-3 sm:px-5 py-5 md:py-8">
         {/* Header */}
         {!result && !isForm && (
-          <header className="text-center mb-12 animate-fade-up">
-            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-royal shadow-royal mb-6 relative">
-              <div className="absolute inset-0 rounded-full bg-gradient-gold opacity-30 animate-shimmer" />
-              <span className="relative font-tamil text-4xl text-gold-bright">ॐ</span>
-            </div>
-            <div className="font-display text-xs tracking-[0.5em] text-gold-deep mb-3">
-              ✦ TAMIL VEDIC ASTROLOGY ✦
-            </div>
-            <h1 className="font-tamil text-4xl sm:text-5xl md:text-7xl font-bold text-maroon-deep leading-tight">
-              AMMAN<span className="text-gold"> SOFTWARES</span>
-            </h1>
-            <p className="font-tamil text-lg md:text-xl text-muted-foreground mt-4 max-w-2xl mx-auto">
-              உங்கள் பிறப்பு விவரங்களின் அடிப்படையில் வேத ஜோதிட பாணியில் முழுமையான ஜாதக பலன் பெறுங்கள்
-            </p>
-            {!isForm && (<nav aria-label="Main menu" className="mt-8 max-w-3xl mx-auto">
-              <div className="parchment rounded-xl border-2 border-gold-deep/50 p-3 md:p-5">
-                <div className="font-tamil text-2xl md:text-3xl font-bold text-maroon-deep text-center mb-4 tracking-wide">
-                  திருக்கணிதம்
+          <header className="mb-5 animate-fade-up">
+            <div className="flex flex-col gap-3 border-b border-border bg-primary px-4 py-3 text-primary-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
+              <div className="flex items-center gap-3">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-accent bg-background/10 font-tamil text-3xl text-accent">
+                  ॐ
+                </span>
+                <div>
+                  <p className="font-tamil text-lg font-bold leading-tight">AMMAN SOFTWARES</p>
+                  <p className="font-tamil text-sm text-primary-foreground/80">தமிழ் ஜோதிட மென்பொருள்</p>
                 </div>
-                <ul className="grid gap-3 sm:grid-cols-2">
-                  {[
-                    { to: "/jathagam", label: "ஜாதகம் பதிவு", icon: FileText },
-                    { to: "/jathagam", label: "ஜாதகம் கணிப்பு", icon: LayoutList },
-                    { to: "/porutham", label: "திருமண பொருத்தம்", icon: Heart },
-                    { to: "/gochara", label: "தினசரி கோசாரம்", icon: Sun },
-                    { to: "/panchangam", label: "தினசரி பஞ்சாங்கம்", icon: CalendarDays },
-                    { to: "#jamakkol", label: "ஜாமக்கோள் பிரசன்னம்", icon: Clock, anchor: true },
-                    { to: "/bhrigu-nandi-nadi", label: "பிருகு நந்தி நாடி", icon: ScrollText },
-                    { to: "/nakshatra-karma", label: "108 நட்சத்திர கர்மம்", icon: Sparkles },
-                    { to: "/panchanga-deities", label: "பஞ்சாங்க அதிதேவதைகள்", icon: Flame },
-                    { to: "/jathagam?tab=thara", label: "தாரா அட்டவணை", icon: Star },
-                    { to: "/jathagam?tab=dhanishta", label: "தனிஷ்ட பஞ்சமி", icon: Sparkles },
-                    { to: "/jathagam?tab=ruthu", label: "ருது ஜாதகம் & பரிகாரம்", icon: Flame },
-                    { to: "/articles", label: "உதவி — கட்டுரைகள்", icon: BookOpen },
-                    { to: "/about", label: "சுபம்", icon: Star },
-                  ].map((m, i) => {
-                    const pill = `pill-btn pill-g${(i % 5) + 1}`;
-                    const inner = (
+              </div>
+              <p className="font-tamil text-sm font-semibold sm:text-right">அறிவும் நம்பிக்கையும் இணையும் ஜோதிட மேடை</p>
+            </div>
+          </header>
+        )}
+
+        {!result && !isForm && (
+          <>
+            <div className="grid items-stretch gap-4 lg:grid-cols-[340px_minmax(0,1fr)]">
+              <nav aria-label="Astrology tools" className="min-w-0 border-b border-border pb-4 lg:border-b-0 lg:border-r lg:pr-4">
+                <div className="mb-3 flex items-baseline justify-between gap-2">
+                  <h2 className="font-tamil text-xl font-bold text-primary">அனைத்து கருவிகள்</h2>
+                  <span className="text-sm font-semibold text-muted-foreground">ALL TOOLS</span>
+                </div>
+                <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2">
+                  {HOME_TOOLS.map((tool, i) => {
+                    const className = `home-tool home-tool-tone-${(i % 5) + 1}`;
+                    const content = (
                       <>
-                        <span className="pill-icon">
-                          <m.icon className="h-5 w-5" />
-                        </span>
-                        <span className="pill-label font-tamil text-base md:text-lg">
-                          <span className="mr-2">✓</span>{m.label}
+                        <span className="home-tool-icon"><tool.icon className="h-5 w-5" aria-hidden="true" /></span>
+                        <span className="home-tool-label">
+                          <span className="home-tool-title font-tamil">{tool.label}</span>
+                          <span className="home-tool-subtitle">{tool.en}</span>
                         </span>
                       </>
                     );
                     return (
-                      <li key={m.label}>
-                        {m.anchor ? (
-                          <a href={m.to} className={pill}>{inner}</a>
-                        ) : (
-                          <Link to={m.to} className={pill}>{inner}</Link>
-                        )}
+                      <li key={tool.label}>
+                        <Button asChild variant="ghost" className={className}>
+                          {tool.anchor ? <a href={tool.to}>{content}</a> : <Link to={tool.to}>{content}</Link>}
+                        </Button>
                       </li>
                     );
                   })}
                   {isAdmin && (
                     <li>
-                      <Link to="/admin" className="pill-btn pill-g1">
-                        <span className="pill-icon"><Shield className="h-5 w-5" /></span>
-                        <span className="pill-label font-tamil text-base md:text-lg">நிர்வாகம்</span>
-                      </Link>
+                      <Button asChild variant="ghost" className="home-tool home-tool-tone-1">
+                        <Link to="/admin">
+                          <span className="home-tool-icon"><Shield className="h-5 w-5" aria-hidden="true" /></span>
+                          <span className="home-tool-label">
+                            <span className="home-tool-title font-tamil">நிர்வாகம்</span>
+                            <span className="home-tool-subtitle">Admin</span>
+                          </span>
+                        </Link>
+                      </Button>
                     </li>
                   )}
                 </ul>
-                <div className="font-tamil text-center text-sm text-gold-deep mt-4">
-                  வாழ்க வளமுடன் — AMMAN SOFTWARES
+              </nav>
+
+              <section className="grid min-w-0 overflow-hidden rounded-md border border-border bg-primary text-primary-foreground md:grid-cols-2">
+                <div className="flex flex-col items-start justify-center gap-4 p-5 sm:p-8">
+                  <p className="font-semibold text-accent">TAMIL ASTROLOGY • AMMAN SOFTWARES</p>
+                  <h1 className="font-tamil text-4xl font-bold leading-tight sm:text-5xl">உங்கள் ஜாதகப் பயணம்</h1>
+                  <p className="max-w-lg font-tamil text-base leading-relaxed text-primary-foreground/80">
+                    பிறப்பு விவரங்களிலிருந்து ஜாதகம், தசா, கோச்சாரம் மற்றும் பஞ்சாங்கம் வரை — ஒரே இடத்தில்.
+                  </p>
+                  <Button asChild variant="secondary" size="lg" className="font-tamil font-bold">
+                    <Link to="/jathagam"><FileText className="h-5 w-5" />ஜாதகம் உருவாக்கு</Link>
+                  </Button>
                 </div>
-              </div>
-            </nav>)}
+                <div className="relative min-h-[280px] bg-card md:min-h-[430px]">
+                  <img
+                    src={homeDeity}
+                    alt="தாமரை மலரில் அமர்ந்திருக்கும் அம்பாள் மற்றும் ராசி மண்டலம்"
+                    width={1024}
+                    height={1024}
+                    className="absolute inset-0 h-full w-full object-contain"
+                  />
+                </div>
+              </section>
+            </div>
 
-            <div className="temple-divider mt-8 max-w-md mx-auto" />
-          </header>
-        )}
-
-        {!result && !isForm && (
-          <div className="max-w-5xl mx-auto space-y-4 mb-6">
-            <AnnouncementsBanner />
-            <FitToWidth><TodayPanchangam /></FitToWidth>
+            <div className="mt-5 max-w-[1440px] mx-auto space-y-4 mb-6">
+              <AnnouncementsBanner />
+              <FitToWidth><TodayPanchangam /></FitToWidth>
             <TharaQuickTable />
             <div id="jamakkol" className="scroll-mt-24">
               <JamakkolChart />
             </div>
             <GocharaSummary />
-          </div>
+            </div>
+          </>
         )}
 
         {!result ? (
