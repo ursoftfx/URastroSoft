@@ -279,15 +279,15 @@ const Index = () => {
 
         {!result && !isForm && (
           <>
-            <div className="grid items-stretch gap-4 lg:grid-cols-[340px_minmax(0,1fr)]">
+            <div className="grid items-start gap-4 lg:grid-cols-[340px_minmax(0,1fr)]">
               <nav aria-label="Astrology tools" className="min-w-0 border-b border-border pb-4 lg:border-b-0 lg:border-r lg:pr-4">
                 <div className="mb-3 flex items-baseline justify-between gap-2">
                   <h2 className="font-tamil text-xl font-bold text-primary">அனைத்து கருவிகள்</h2>
                   <span className="text-sm font-semibold text-muted-foreground">ALL TOOLS</span>
                 </div>
-                <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2">
+                <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3 lg:grid-cols-1">
                   {HOME_TOOLS.map((tool, i) => {
-                    const className = `home-tool home-tool-tone-${(i % 5) + 1}`;
+                const className = `home-tool home-tool-tone-${(i % 5) + 1} h-auto min-h-[68px] whitespace-normal`;
                     const content = (
                       <>
                         <span className="home-tool-icon"><tool.icon className="h-5 w-5" aria-hidden="true" /></span>
@@ -307,7 +307,7 @@ const Index = () => {
                   })}
                   {isAdmin && (
                     <li>
-                      <Button asChild variant="ghost" className="home-tool home-tool-tone-1">
+                      <Button asChild variant="ghost" className="home-tool home-tool-tone-1 h-auto min-h-[68px] whitespace-normal">
                         <Link to="/admin">
                           <span className="home-tool-icon"><Shield className="h-5 w-5" aria-hidden="true" /></span>
                           <span className="home-tool-label">
@@ -321,37 +321,39 @@ const Index = () => {
                 </ul>
               </nav>
 
-              <section className="grid min-w-0 overflow-hidden rounded-md border border-border bg-primary text-primary-foreground md:grid-cols-2">
-                <div className="flex flex-col items-start justify-center gap-4 p-5 sm:p-8">
-                  <p className="font-semibold text-accent">TAMIL ASTROLOGY • AMMAN SOFTWARES</p>
-                  <h1 className="font-tamil text-4xl font-bold leading-tight sm:text-5xl">உங்கள் ஜாதகப் பயணம்</h1>
-                  <p className="max-w-lg font-tamil text-base leading-relaxed text-primary-foreground/80">
-                    பிறப்பு விவரங்களிலிருந்து ஜாதகம், தசா, கோச்சாரம் மற்றும் பஞ்சாங்கம் வரை — ஒரே இடத்தில்.
-                  </p>
-                  <Button asChild variant="secondary" size="lg" className="font-tamil font-bold">
-                    <Link to="/jathagam"><FileText className="h-5 w-5" />ஜாதகம் உருவாக்கு</Link>
-                  </Button>
-                </div>
-                <div className="relative min-h-[280px] bg-card md:min-h-[430px]">
-                  <img
-                    src={homeDeity}
-                    alt="தாமரை மலரில் அமர்ந்திருக்கும் அம்பாள் மற்றும் ராசி மண்டலம்"
-                    width={1024}
-                    height={1024}
-                    className="absolute inset-0 h-full w-full object-contain"
-                  />
-                </div>
-              </section>
+              <div className="min-w-0 space-y-4">
+                <section className="grid min-w-0 overflow-hidden rounded-md border border-border bg-primary text-primary-foreground md:grid-cols-2">
+                  <div className="flex flex-col items-start justify-center gap-4 p-5 sm:p-8">
+                    <p className="font-semibold text-accent">TAMIL ASTROLOGY • AMMAN SOFTWARES</p>
+                    <h1 className="font-tamil text-4xl font-bold leading-tight sm:text-5xl">உங்கள் ஜாதகப் பயணம்</h1>
+                    <p className="max-w-lg font-tamil text-base leading-relaxed text-primary-foreground/80">
+                      பிறப்பு விவரங்களிலிருந்து ஜாதகம், தசா, கோச்சாரம் மற்றும் பஞ்சாங்கம் வரை — ஒரே இடத்தில்.
+                    </p>
+                    <Button asChild variant="secondary" size="lg" className="font-tamil font-bold">
+                      <Link to="/jathagam"><FileText className="h-5 w-5" />ஜாதகம் உருவாக்கு</Link>
+                    </Button>
+                  </div>
+                  <div className="relative min-h-[280px] bg-card md:min-h-[430px]">
+                    <img
+                      src={homeDeity}
+                      alt="தாமரை மலரில் அமர்ந்திருக்கும் அம்பாள் மற்றும் ராசி மண்டலம்"
+                      width={1024}
+                      height={1024}
+                      className="absolute inset-0 h-full w-full object-contain"
+                    />
+                  </div>
+                </section>
+                <AnnouncementsBanner />
+                <FitToWidth><TodayPanchangam /></FitToWidth>
+              </div>
             </div>
 
             <div className="mt-5 max-w-[1440px] mx-auto space-y-4 mb-6">
-              <AnnouncementsBanner />
-              <FitToWidth><TodayPanchangam /></FitToWidth>
-            <TharaQuickTable />
-            <div id="jamakkol" className="scroll-mt-24">
-              <JamakkolChart />
-            </div>
-            <GocharaSummary />
+              <TharaQuickTable />
+              <div id="jamakkol" className="scroll-mt-24">
+                <JamakkolChart />
+              </div>
+              <GocharaSummary />
             </div>
           </>
         )}
