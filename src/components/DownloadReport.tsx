@@ -26,6 +26,7 @@ interface Props {
   productLabel?: string;
   leadId?: string | null;
   reportType?: ReportType;
+  compact?: boolean;
 }
 
 const UPI_ID = "udhayaraj24-1@oksbi";
@@ -50,6 +51,7 @@ export const DownloadReport = ({
   productLabel = "Report",
   leadId = null,
   reportType = "birth_report",
+  compact = false,
 }: Props) => {
   const [loading, setLoading] = useState(false);
   const [payOpen, setPayOpen] = useState(false);
@@ -141,11 +143,13 @@ export const DownloadReport = ({
       <Button
         onClick={handleClick}
         disabled={loading}
-        className="bg-gradient-royal text-primary-foreground font-tamil"
+        className={compact ? "dashboard-toolbar-button" : "bg-gradient-royal text-primary-foreground font-tamil"}
       >
-        <Download className="w-4 h-4 mr-2" />
+        <Download className={compact ? "h-5 w-5" : "w-4 h-4 mr-2"} />
         {loading
           ? "தயாராகிறது..."
+          : compact
+          ? <span className="dashboard-toolbar-label">PDF<br />Export</span>
           : priceInRupees && !isPaid()
           ? `PDF பதிவிறக்கம் — ₹${priceInRupees}`
           : "PDF பதிவிறக்கம்"}

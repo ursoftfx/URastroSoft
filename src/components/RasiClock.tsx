@@ -3,7 +3,7 @@ import { RASIS_TAMIL } from "@/lib/jathagam";
 import { planetColor } from "@/lib/panchangam-extra";
 
 /** Analog clock: 12 hour marks labelled with rasi names (1=மேஷம் … 12=மீனம்), current hora highlighted as an arc. */
-export const RasiClock = ({ tz, horaStart, horaEnd, horaLord }: { tz: number; horaStart: number; horaEnd: number; horaLord: string }) => {
+export const RasiClock = ({ tz, horaStart, horaEnd, horaLord, size = 280 }: { tz: number; horaStart: number; horaEnd: number; horaLord: string; size?: number }) => {
   const [now, setNow] = useState(Date.now());
   useEffect(() => { const id = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(id); }, []);
 
@@ -24,7 +24,7 @@ export const RasiClock = ({ tz, horaStart, horaEnd, horaLord }: { tz: number; ho
 
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", margin: "6px 0 10px" }}>
-      <svg viewBox="0 0 300 300" style={{ width: 280, maxWidth: "100%" }}>
+      <svg viewBox="0 0 300 300" style={{ width: size, maxWidth: "100%" }}>
         <circle cx={C} cy={C} r={R + 12} fill="#7a1a2b" />
         <circle cx={C} cy={C} r={R + 6} fill="#fffaf0" stroke="#c9a050" strokeWidth={3} />
         <path d={arc} fill={col} opacity={0.28} />

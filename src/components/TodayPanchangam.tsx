@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { format } from "date-fns";
 import { CalendarDays, Printer, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -33,8 +33,14 @@ const fmtTime = (d0: Date) => {
 const cell: React.CSSProperties = { border: "1px solid #c9a050", padding: "4px 8px", fontSize: 13, fontWeight: 700 };
 const th: React.CSSProperties = { ...cell, background: "#fbe9d0" };
 
-export const TodayPanchangam = () => {
+export const TodayPanchangam = ({ mode = "full" }: { mode?: "full" | "dashboard" }) => {
   const [now, setNow] = useState(new Date());
+
+  useEffect(() => {
+    if (mode !== "dashboard") return;
+    const timer = window.setInterval(() => setNow(new Date()), 60_000);
+    return () => window.clearInterval(timer);
+  }, [mode]);
 
   const result: JathagamResult | null = useMemo(() => {
     try {
@@ -113,6 +119,68 @@ export const TodayPanchangam = () => {
     ["பகல் அளவு", `${Math.floor(dayMs / 3600000)} மணி ${Math.round((dayMs % 3600000) / 60000)} நிமிடம்`],
     ["தற்போதைய ஹோரை", `${hora} ஹோரை (${isDay ? "பகல்" : "இரவு"})`],
   ];
+
+  if (mode === "dashboard") {
+    const valueFor = (label: string) => rows.find(([key]) => key === label)?.[1] ?? "—";
+
+    return (
+      <section id="home-dashboard-panchangam" className="dashboard-right-panel">
+        <div className="dashboard-date-card">
+          <div>
+            <span className="dashboard-kicker font-tamil">இன்றைய தேதி</span>
+            <strong>{format(now, "dd-MM-yyyy")}</strong>
+            <span className="font-tamil">{pg.vaaraTamil} · {TAMIL_MONTHS[result.sun.rasiIndex]}</span>
+          </div>
+          <span className="dashboard-sun-mark" aria-hidden="true">☼</span>
+        </div>
+
+        <RasiClock
+          tz={PLACES[0].tz}
+          horaStart={horaBase + horaIdx * horaLen}
+          horaEnd={horaBase + (horaIdx + 1) * horaLen}
+          horaLord={hora}
+          size={164}
+        />
+
+        <section className="dashboard-data-block">
+          <h2 className="font-tamil">இன்றைய பஞ்சாங்கம்</h2>
+          <p className="dashboard-panchangam-summary font-tamil">
+            {pg.paksha} பக்ஷம் · {pg.tithiTamil} · {NAKSHATRAS_TAMIL[result.moon.nakshatraIndex]}
+          </p>
+          <div className="dashboard-timing-list">
+            {[
+              ["ராகு காலம்", valueFor("ராகு காலம்")],
+              ["எமகண்டம்", valueFor("யமகண்டம்")],
+              ["குளிகை", valueFor("குளிகை")],
+            ].map(([label, value]) => (
+              <div key={label}>
+                <span className="font-tamil">{label}</span>
+                <strong>{value}</strong>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="dashboard-data-block">
+          <h2 className="font-tamil">கிரக நிலை</h2>
+          <div className="dashboard-planet-grid">
+            {result.planets.map((planet) => (
+              <div key={planet.key}>
+                <span className="font-tamil">{planet.nameTamil}{planet.retrograde ? " (வ)" : ""}</span>
+                <strong className="font-tamil">{planet.rasiTamil}</strong>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="dashboard-data-block dashboard-important-times">
+          <h2 className="font-tamil">முக்கிய நேரங்கள்</h2>
+          <div><span className="font-tamil">சூரிய உதயம்</span><strong>{valueFor("சூரியோதயம்")}</strong></div>
+          <div><span className="font-tamil">நல்ல நேரம்</span><strong>{valueFor("நல்ல நேரம் (காலை)")}</strong></div>
+        </section>
+      </section>
+    );
+  }
 
   return (
     <div className="parchment rounded-xl border-2 border-gold-deep/50 p-4">

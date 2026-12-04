@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BirthForm } from "@/components/BirthForm";
 import { JathagamReport } from "@/components/JathagamReport";
 import { BirthInput, computeJathagam, JathagamResult } from "@/lib/jathagam";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Printer, FileText, LayoutList, Shield, ScrollText, Baby, BookOpen, Heart, Sun, Sparkles, Flame, Phone, MessageCircle, Star, CalendarDays, Clock } from "lucide-react";
+import { ArrowLeft, Printer, FileText, LayoutList, Shield, ScrollText, Baby, BookOpen, Heart, Sun, Sparkles, Flame, Phone, MessageCircle, Star, CalendarDays, Clock, Settings, CircleHelp, MapPin, UserRound, ChevronDown } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { SEO } from "@/components/SEO";
 import { DownloadReport } from "@/components/DownloadReport";
@@ -45,35 +46,47 @@ type ReportView = (typeof REPORT_TABS)[number]["key"];
 
 const TAB_ICONS = [FileText, LayoutList, ScrollText, Baby, Star, CalendarDays, Sparkles, Flame, BookOpen];
 
-const HOME_TOOLS = [
-  { to: "/jathagam", label: "ஜாதகம் உருவாக்கு", en: "Create Horoscope", icon: FileText },
-  { to: "/jathagam?tab=detailed", label: "ஜாதக பலன்", en: "Horoscope Report", icon: LayoutList },
-  { to: "/jathagam?tab=dasa", label: "தசா பலன்", en: "Dasa & Bhukti", icon: CalendarDays },
+type HomeTool = { to: string; label: string; en: string; icon: LucideIcon; anchor?: boolean };
+
+const HOME_PRIMARY_TOOLS: HomeTool[] = [
+  { to: "/jathagam", label: "ஜாதகம் உருவாக்கம்", en: "Create Horoscope", icon: FileText },
+  { to: "/jathagam?tab=detailed", label: "ஜாதக பலன்", en: "Horoscope Prediction", icon: LayoutList },
+  { to: "/jathagam?tab=dasa", label: "தசா பலன்", en: "Dasa Results", icon: CalendarDays },
   { to: "/gochara", label: "கோச்சார பலன்", en: "Transit Results", icon: Sun },
-  { to: "/porutham", label: "திருமண பொருத்தம்", en: "Marriage Matching", icon: Heart },
+  { to: "/porutham", label: "திருமண பொருத்தம்", en: "Marriage Compatibility", icon: Heart },
   { to: "/panchangam", label: "தினசரி பஞ்சாங்கம்", en: "Daily Panchangam", icon: CalendarDays },
-  { to: "#jamakkol", label: "ஜாமக்கோள் பிரசன்னம்", en: "Jamakkol Prasannam", icon: Clock, anchor: true },
   { to: "/bhrigu-nandi-nadi", label: "பிருகு நந்தி நாடி", en: "Bhrigu Nandi Nadi", icon: ScrollText },
   { to: "/nakshatra-karma", label: "108 நட்சத்திர கர்மம்", en: "Nakshatra Karma", icon: Sparkles },
   { to: "/panchanga-deities", label: "பஞ்சாங்க அதிதேவதைகள்", en: "Panchanga Deities", icon: Flame },
+];
+
+const HOME_MORE_TOOLS: HomeTool[] = [
+  { to: "#jamakkol", label: "ஜாமக்கோள் பிரசன்னம்", en: "Jamakkol Prasannam", icon: Clock, anchor: true },
   { to: "/jathagam?tab=thara", label: "தாரா அட்டவணை", en: "Thara Palan", icon: Star },
   { to: "/jathagam?tab=dhanishta", label: "தனிஷ்ட பஞ்சமி", en: "Dhanishta Panchami", icon: Sparkles },
   { to: "/jathagam?tab=ruthu", label: "ருது ஜாதகம்", en: "Ruthu Horoscope", icon: Flame },
   { to: "/jathagam?tab=pro", label: "தொழில்முறை PDF", en: "Professional Report", icon: FileText },
   { to: "/jathagam?tab=onepage", label: "ஒரு பக்க அறிக்கை", en: "One-page Report", icon: Printer },
-  { to: "/jathagam?tab=babynames", label: "குழந்தை பெயர்கள்", en: "Names & Numerology", icon: Baby },
+  { to: "/jathagam?tab=babynames", label: "குழந்தை பெயர்கள்", en: "Baby Names", icon: Baby },
   { to: "/articles", label: "ஜோதிடக் கட்டுரைகள்", en: "Astrology Articles", icon: BookOpen },
   { to: "/about", label: "எங்களைப் பற்றி", en: "About AMMAN SOFTWARES", icon: Star },
 ];
 
 const Index = () => {
-  const { isAdmin } = useAuth();
+  const { isAdmin, user } = useAuth();
   const isForm = useLocation().pathname === "/jathagam";
   const navigate = useNavigate();
   const searchParams = useSearchParams()[0];
   const [result, setResult] = useState<JathagamResult | null>(null);
   const [leadId, setLeadId] = useState<string | null>(null);
   const [selectedTab, setSelectedTab] = useState<ReportView>("pro");
+  const [compactDashboard, setCompactDashboard] = useState(false);
+  const [dashboardNow, setDashboardNow] = useState(() => new Date());
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setDashboardNow(new Date()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const [interpretation, setInterpretation] = useState("");
   const [interpretationLoading, setInterpretationLoading] = useState(false);
@@ -192,9 +205,53 @@ const Index = () => {
     setInterpretation("");
   };
 
+  const renderHomeTool = (tool: HomeTool, index: number, compact = false) => {
+    const Icon = tool.icon;
+    const content = (
+      <>
+        <span className={compact ? "dashboard-more-icon" : "dashboard-tool-icon"}>
+          <Icon aria-hidden="true" />
+        </span>
+        <span className="dashboard-tool-copy">
+          <span className="dashboard-tool-title font-tamil">{tool.label}</span>
+          <span className="dashboard-tool-subtitle">{tool.en}</span>
+        </span>
+      </>
+    );
+    const className = compact ? "dashboard-more-link" : `dashboard-tool dashboard-tool-tone-${(index % 9) + 1}`;
+
+    return (
+      <li key={tool.label}>
+        <Button asChild variant="ghost" className={className}>
+          {tool.anchor ? <a href={tool.to}>{content}</a> : <Link to={tool.to}>{content}</Link>}
+        </Button>
+      </li>
+    );
+  };
+
+  const guestNameValue = user?.user_metadata?.full_name;
+  const accountNameValue = user?.user_metadata?.name;
+  const dashboardUserName =
+    (typeof guestNameValue === "string" && guestNameValue) ||
+    (typeof accountNameValue === "string" && accountNameValue) ||
+    "Guest";
+  const dashboardDate = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  }).format(dashboardNow);
+  const dashboardTime = new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true,
+  }).format(dashboardNow);
+
   return (
     <>
-    <main className="min-h-screen relative">
+    <main className={!result && !isForm ? "dashboard-shell" : "min-h-screen relative"}>
       <SEO
         title="AMMAN SOFTWARES — Free Tamil Horoscope Generator & Astrologer Chat"
         description="Generate free Tamil horoscope (jathagam) online instantly — rasi, nakshatra, lagna, navamsa, dasha, panchangam. Free astrologer chat & predictions. தமிழ் ஜோதிடம்."
@@ -258,97 +315,111 @@ const Index = () => {
         ]}
       />
       {/* Decorative background */}
-      <div className="relative max-w-[1440px] mx-auto px-3 sm:px-5 py-5 md:py-8">
+      <div className={!result && !isForm ? "dashboard-page" : "relative max-w-[1440px] mx-auto px-3 sm:px-5 py-5 md:py-8"}>
         {/* Header */}
         {!result && !isForm && (
-          <header className="mb-5 animate-fade-up">
-            <div className="flex flex-col gap-3 border-b border-border bg-primary px-4 py-3 text-primary-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
-              <div className="flex items-center gap-3">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-accent bg-background/10 font-tamil text-3xl text-accent">
-                  ॐ
-                </span>
-                <div>
-                  <p className="font-tamil text-lg font-bold leading-tight">AMMAN SOFTWARES</p>
-                  <p className="font-tamil text-sm text-primary-foreground/80">தமிழ் ஜோதிட மென்பொருள்</p>
-                </div>
-              </div>
-              <p className="font-tamil text-sm font-semibold sm:text-right">அறிவும் நம்பிக்கையும் இணையும் ஜோதிட மேடை</p>
-            </div>
-          </header>
-        )}
-
-        {!result && !isForm && (
           <>
-            <div className="grid items-start gap-4 lg:grid-cols-[340px_minmax(0,1fr)]">
-              <nav aria-label="Astrology tools" className="min-w-0 border-b border-border pb-4 lg:border-b-0 lg:border-r lg:pr-4">
-                <div className="mb-3 flex items-baseline justify-between gap-2">
-                  <h2 className="font-tamil text-xl font-bold text-primary">அனைத்து கருவிகள்</h2>
-                  <span className="text-sm font-semibold text-muted-foreground">ALL TOOLS</span>
+            <section className={`dashboard-app ${compactDashboard ? "dashboard-app-compact" : ""}`}>
+              <header className="dashboard-titlebar">
+                <div className="dashboard-brand">
+                  <span className="dashboard-om font-tamil">ॐ</span>
+                  <div>
+                    <p className="dashboard-brand-name">AMMAN SOFTWARES</p>
+                    <p className="dashboard-brand-subtitle font-tamil">தமிழ் ஜோதிட மென்பொருள்</p>
+                  </div>
                 </div>
-                <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3 lg:grid-cols-1">
-                  {HOME_TOOLS.map((tool, i) => {
-                const className = `home-tool home-tool-tone-${(i % 5) + 1} h-auto min-h-[68px] whitespace-normal`;
-                    const content = (
-                      <>
-                        <span className="home-tool-icon"><tool.icon className="h-5 w-5" aria-hidden="true" /></span>
-                        <span className="home-tool-label">
-                          <span className="home-tool-title font-tamil">{tool.label}</span>
-                          <span className="home-tool-subtitle">{tool.en}</span>
-                        </span>
-                      </>
-                    );
-                    return (
-                      <li key={tool.label}>
-                        <Button asChild variant="ghost" className={className}>
-                          {tool.anchor ? <a href={tool.to}>{content}</a> : <Link to={tool.to}>{content}</Link>}
-                        </Button>
-                      </li>
-                    );
-                  })}
-                  {isAdmin && (
-                    <li>
-                      <Button asChild variant="ghost" className="home-tool home-tool-tone-1 h-auto min-h-[68px] whitespace-normal">
-                        <Link to="/admin">
-                          <span className="home-tool-icon"><Shield className="h-5 w-5" aria-hidden="true" /></span>
-                          <span className="home-tool-label">
-                            <span className="home-tool-title font-tamil">நிர்வாகம்</span>
-                            <span className="home-tool-subtitle">Admin</span>
-                          </span>
-                        </Link>
-                      </Button>
-                    </li>
-                  )}
-                </ul>
-              </nav>
+                <p className="dashboard-titlebar-tagline font-tamil">அறிவும் நம்பிக்கையும் இணையும் ஜோதிட மேடை</p>
+              </header>
 
-              <div className="min-w-0 space-y-4">
-                <section className="grid min-w-0 overflow-hidden rounded-md border border-border bg-primary text-primary-foreground md:grid-cols-2">
-                  <div className="flex flex-col items-start justify-center gap-4 p-5 sm:p-8">
-                    <p className="font-semibold text-accent">TAMIL ASTROLOGY • AMMAN SOFTWARES</p>
-                    <h1 className="font-tamil text-4xl font-bold leading-tight sm:text-5xl">உங்கள் ஜாதகப் பயணம்</h1>
-                    <p className="max-w-lg font-tamil text-base leading-relaxed text-primary-foreground/80">
-                      பிறப்பு விவரங்களிலிருந்து ஜாதகம், தசா, கோச்சாரம் மற்றும் பஞ்சாங்கம் வரை — ஒரே இடத்தில்.
-                    </p>
-                    <Button asChild variant="secondary" size="lg" className="font-tamil font-bold">
-                      <Link to="/jathagam"><FileText className="h-5 w-5" />ஜாதகம் உருவாக்கு</Link>
+              <div className="dashboard-grid">
+                <nav aria-label="Astrology tools" className="dashboard-left-rail">
+                  <div className="dashboard-rail-heading">
+                    <h2 className="font-tamil">ஜோதிட கருவிகள்</h2>
+                    <span>ASTROLOGY TOOLS</span>
+                  </div>
+                  <ul className="dashboard-tool-list">
+                    {HOME_PRIMARY_TOOLS.map((tool, index) => renderHomeTool(tool, index))}
+                  </ul>
+                  <details className="dashboard-more-tools">
+                    <summary>
+                      <span className="font-tamil">மேலும் கருவிகள்</span>
+                      <ChevronDown aria-hidden="true" />
+                    </summary>
+                    <ul className="dashboard-more-list">
+                      {HOME_MORE_TOOLS.map((tool, index) => renderHomeTool(tool, index, true))}
+                      {isAdmin && renderHomeTool({ to: "/admin", label: "நிர்வாகம்", en: "Admin", icon: Shield }, 0, true)}
+                    </ul>
+                  </details>
+                </nav>
+
+                <section className="dashboard-stage" aria-label="AMMAN SOFTWARES astrology home">
+                  <img
+                    src={homeDeity}
+                    alt="தாமரை மலரில் அமர்ந்திருக்கும் அம்பாள் மற்றும் ராசி மண்டலம்"
+                    width={1024}
+                    height={1024}
+                    className="dashboard-deity"
+                  />
+                  <div className="dashboard-hero-copy">
+                    <p>ASTROLOGY FOR A HAPPIER LIFE</p>
+                    <h1 className="font-display">AMMAN SOFTWARES</h1>
+                    <strong>Tamil Astrology Pro 2026</strong>
+                    <span>Know Your Destiny · Live a Better Life</span>
+                  </div>
+                  <div className="dashboard-toolbar" aria-label="Quick actions">
+                    <Button asChild variant="ghost" className="dashboard-toolbar-button">
+                      <Link to="/panchangam"><CalendarDays aria-hidden="true" /><span className="font-tamil">பஞ்சாங்கம்</span></Link>
+                    </Button>
+                    <Button asChild variant="ghost" className="dashboard-toolbar-button">
+                      <Link to="/panchangam"><Clock aria-hidden="true" /><span className="font-tamil">முகூர்த்தம்</span></Link>
+                    </Button>
+                    <Button asChild variant="ghost" className="dashboard-toolbar-button">
+                      <Link to="/jathagam?tab=detailed"><FileText aria-hidden="true" /><span>Reports</span></Link>
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      className="dashboard-toolbar-button"
+                      aria-label="Toggle compact view"
+                      aria-pressed={compactDashboard}
+                      title="Toggle compact view"
+                      onClick={() => setCompactDashboard((value) => !value)}
+                    >
+                      <Settings aria-hidden="true" /><span>Settings</span>
+                    </Button>
+                    <Button asChild variant="ghost" className="dashboard-toolbar-button">
+                      <Link to="/about"><CircleHelp aria-hidden="true" /><span>Help</span></Link>
+                    </Button>
+                    <DownloadReport
+                      compact
+                      targetId="home-dashboard-panchangam"
+                      fileName={`amman-panchangam-${dashboardDate.replaceAll("/", "-")}.pdf`}
+                      paperSize="a4"
+                      orientation="p"
+                      productLabel="Daily Panchangam"
+                      reportType="daily_panchangam"
+                    />
+                    <Button variant="ghost" className="dashboard-toolbar-button" onClick={() => window.print()}>
+                      <Printer aria-hidden="true" /><span>Print</span>
                     </Button>
                   </div>
-                  <div className="relative min-h-[280px] bg-card md:min-h-[430px]">
-                    <img
-                      src={homeDeity}
-                      alt="தாமரை மலரில் அமர்ந்திருக்கும் அம்பாள் மற்றும் ராசி மண்டலம்"
-                      width={1024}
-                      height={1024}
-                      className="absolute inset-0 h-full w-full object-contain"
-                    />
-                  </div>
                 </section>
-                <AnnouncementsBanner />
-                <FitToWidth><TodayPanchangam /></FitToWidth>
-              </div>
-            </div>
 
-            <div className="mt-5 max-w-[1440px] mx-auto space-y-4 mb-6">
+                <aside className="dashboard-right-rail" aria-label="Today’s astrology">
+                  <TodayPanchangam mode="dashboard" />
+                </aside>
+              </div>
+
+              <footer className="dashboard-statusbar">
+                <div><UserRound aria-hidden="true" /><span>User: {dashboardUserName}</span></div>
+                <div><CalendarDays aria-hidden="true" /><span>Date: {dashboardDate}</span></div>
+                <div><Clock aria-hidden="true" /><span>Time: {dashboardTime}</span></div>
+                <div><MapPin aria-hidden="true" /><span>Location: Tamil Nadu, India</span></div>
+                <strong className="font-tamil">நல்லதே நடக்கும்...!</strong>
+              </footer>
+            </section>
+
+            <div className="dashboard-details">
+              <AnnouncementsBanner />
               <TharaQuickTable />
               <div id="jamakkol" className="scroll-mt-24">
                 <JamakkolChart />
@@ -414,7 +485,7 @@ const Index = () => {
       )}
       <WhatsAppButton message="வணக்கம்! எனக்கு ஜாதக ஆலோசனை வேண்டும்." />
     </main>
-    <SiteFooter />
+    {(!result && !isForm) ? null : <SiteFooter />}
     </>
   );
 };
