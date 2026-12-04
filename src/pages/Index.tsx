@@ -392,7 +392,7 @@ const Index = () => {
                     <DownloadReport
                       compact
                       targetId="home-dashboard-panchangam"
-                      fileName={`amman-panchangam-${dashboardDate.replaceAll("/", "-")}.pdf`}
+                      fileName={`amman-panchangam-${dashboardDate.replace(/\//g, "-")}.pdf`}
                       paperSize="a4"
                       orientation="p"
                       productLabel="Daily Panchangam"
