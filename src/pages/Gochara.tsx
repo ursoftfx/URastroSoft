@@ -40,13 +40,13 @@ const WEEKDAY_LORD_INDEX_IN_HORA: Record<number, number> = {
 };
 
 const HORA_QUALITY: Record<string, { tone: string; cls: string }> = {
-  "சூரியன்": { tone: "ஆற்றல், அதிகாரம்", cls: "text-amber-700" },
-  "சந்திரன்": { tone: "மனம், பயணம், நீர்", cls: "text-sky-700" },
-  "செவ்வாய்": { tone: "தைரியம், போட்டி", cls: "text-red-700" },
-  "புதன்": { tone: "கல்வி, வர்த்தகம்", cls: "text-emerald-700" },
-  "குரு": { tone: "ஞானம், மங்களம்", cls: "text-yellow-700" },
-  "சுக்ரன்": { tone: "காதல், கலை, செல்வம்", cls: "text-pink-700" },
-  "சனி": { tone: "உழைப்பு, பொறுமை", cls: "text-slate-700" },
+  "சூரியன்": { tone: "ஆற்றல், அதிகாரம்", cls: "text-gold-bright" },
+  "சந்திரன்": { tone: "மனம், பயணம், நீர்", cls: "text-info" },
+  "செவ்வாய்": { tone: "தைரியம், போட்டி", cls: "text-destructive" },
+  "புதன்": { tone: "கல்வி, வர்த்தகம்", cls: "text-success" },
+  "குரு": { tone: "ஞானம், மங்களம்", cls: "text-warning" },
+  "சுக்ரன்": { tone: "காதல், கலை, செல்வம்", cls: "text-highlight" },
+  "சனி": { tone: "உழைப்பு, பொறுமை", cls: "text-muted-foreground" },
 };
 
 // Rahu / Yamagandam / Gulika kalam segment indices (1-8) for each weekday (Sun..Sat)
@@ -271,13 +271,13 @@ const Gochara = () => {
                   <h3 className="font-tamil font-bold text-maroon-deep mb-2 text-sm">முக்கிய காலங்கள்</h3>
                   <div className="grid grid-cols-1 gap-2 text-sm font-tamil">
                     {rahu && (
-                      <KalRow label="ராகு காலம்" cls="bg-red-50 border-red-200 text-red-800" start={rahu.start} end={rahu.end} />
+                      <KalRow label="ராகு காலம்" cls="bg-destructive/10 border-destructive/30 text-destructive" start={rahu.start} end={rahu.end} />
                     )}
                     {yama && (
-                      <KalRow label="எமகண்டம்" cls="bg-amber-50 border-amber-200 text-amber-800" start={yama.start} end={yama.end} />
+                      <KalRow label="எமகண்டம்" cls="bg-warning/10 border-warning/30 text-warning" start={yama.start} end={yama.end} />
                     )}
                     {gulika && (
-                      <KalRow label="குளிகை காலம்" cls="bg-slate-50 border-slate-200 text-slate-800" start={gulika.start} end={gulika.end} />
+                      <KalRow label="குளிகை காலம்" cls="bg-secondary border-border text-secondary-foreground" start={gulika.start} end={gulika.end} />
                     )}
                   </div>
                 </CardContent>
@@ -426,7 +426,7 @@ const GocharaChart = ({ result }: { result: JathagamResult }) => (
             {planets.map((p, idx) => (
               <span
                 key={idx}
-                className={`${p === "ascendant" ? "text-accent font-bold" : p === "sun" || p === "moon" ? "text-maroon-deep font-bold" : "text-ink"}`}
+                className={`${p === "ascendant" ? "text-accent-foreground font-bold" : p === "sun" || p === "moon" ? "text-maroon-deep font-bold" : "text-foreground"}`}
               >
                 {PLANET_SHORT[p]}
               </span>

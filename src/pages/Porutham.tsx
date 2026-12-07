@@ -210,7 +210,7 @@ const PersonSection = ({
 };
 
 const severityColor = (s: Dosham["severity"]) =>
-  s === "severe" ? "text-destructive" : s === "moderate" ? "text-gold-deep" : s === "mild" ? "text-amber-600" : "text-green-700";
+  s === "severe" ? "text-destructive" : s === "moderate" ? "text-gold-deep" : s === "mild" ? "text-warning" : "text-success";
 
 const DoshamCard = ({ title, list }: { title: string; list: Dosham[] }) => (
   <div className="border border-gold/30 rounded-lg p-3 bg-gold/5">
@@ -371,7 +371,7 @@ const Porutham = () => {
                         <tr key={i} className="border-t border-gold/20 hover:bg-gold/5">
                           <td className="p-3 font-semibold text-maroon-deep">{it.name}</td>
                           <td className="p-3 text-center">
-                            <span className={`font-bold ${it.score === it.max ? "text-green-700" : it.score === 0 ? "text-destructive" : "text-gold-deep"}`}>
+                            <span className={`font-bold ${it.score === it.max ? "text-success" : it.score === 0 ? "text-destructive" : "text-gold-deep"}`}>
                               {it.score}/{it.max}
                             </span>
                           </td>

@@ -26,8 +26,7 @@ export default function NakshatraKarma() {
         canonical="https://kanagadara.lovable.app/nakshatra-karma"
         keywords="nakshatra karma, natchathira karma, 108 padam karma, tamil astrology, nadi jothidam, ur astro soft"
       />
-      <div className="fixed inset-0 -z-10 bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50" />
-      <main className="max-w-5xl mx-auto px-4 py-8">
+      <main className="min-h-screen max-w-5xl mx-auto px-4 py-8">
         <Link to="/" className="inline-flex items-center text-sm font-tamil text-maroon-deep mb-4">
           <ArrowLeft className="w-4 h-4 mr-1" /> முகப்பு
         </Link>
@@ -58,7 +57,7 @@ export default function NakshatraKarma() {
             <select
               value={selectedNak}
               onChange={(e) => setSelectedNak(Number(e.target.value))}
-              className="w-full border border-amber-300 rounded-lg px-3 py-2 font-tamil bg-white"
+              className="w-full rounded-lg border border-input bg-background px-3 py-2 font-tamil text-foreground"
             >
               <option value={0}>— அனைத்தும் —</option>
               {NAKSHATRA_KARMA_LIST.map((n) => (
@@ -75,7 +74,7 @@ export default function NakshatraKarma() {
             <select
               value={selectedPadam}
               onChange={(e) => setSelectedPadam(Number(e.target.value))}
-              className="w-full border border-amber-300 rounded-lg px-3 py-2 font-tamil bg-white"
+              className="w-full rounded-lg border border-input bg-background px-3 py-2 font-tamil text-foreground"
             >
               <option value={0}>— அனைத்து பாதங்கள் —</option>
               <option value={1}>1-ம் பாதம்</option>
@@ -94,7 +93,7 @@ export default function NakshatraKarma() {
               className="parchment rounded-2xl p-5 md:p-7"
               id={`nak-${n.index}`}
             >
-              <div className="border-b border-amber-300/60 pb-3 mb-4">
+              <div className="mb-4 border-b border-border pb-3">
                 <h2 className="text-xl md:text-2xl font-bold text-maroon-deep font-tamil">
                   {n.index}. {n.name} <span className="text-base font-normal">— {n.lord}</span>
                 </h2>
@@ -107,13 +106,13 @@ export default function NakshatraKarma() {
                 {n.padams.map((p) => (
                   <div
                     key={p.padam}
-                    className="border border-amber-300/70 bg-white/60 rounded-xl p-4"
+                    className="rounded-xl border border-border bg-card/80 p-4"
                   >
                     <div className="flex items-center justify-between mb-2">
                       <h3 className="font-bold text-maroon-deep font-tamil">
                         {p.padam}-ம் பாதம்
                       </h3>
-                      <span className="text-xs font-tamil bg-amber-100 text-maroon-deep px-2 py-0.5 rounded-full">
+                      <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-tamil text-accent-foreground">
                         நவாம்சம்: {p.navamsaRasi}
                       </span>
                     </div>

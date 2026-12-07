@@ -118,7 +118,7 @@ export const GocharaSummary = () => {
                     {planets.map((p, idx) => (
                       <span
                         key={idx}
-                        className={p === "sun" || p === "moon" ? "text-maroon-deep font-bold" : "text-ink"}
+                        className={p === "sun" || p === "moon" ? "text-maroon-deep font-bold" : "text-foreground"}
                       >
                         {PLANET_SHORT[p]}
                       </span>
@@ -149,7 +149,7 @@ export const GocharaSummary = () => {
                 <span className="ml-auto text-maroon-deep font-semibold text-xs">{fmt(sunset)}</span>
               </div>
             </div>
-            <div className="bg-red-50 border border-red-200 rounded px-3 py-2 flex items-center justify-between text-red-800">
+            <div className="flex items-center justify-between rounded border border-destructive/30 bg-destructive/10 px-3 py-2 text-destructive">
               <span className="font-bold text-xs">ராகு காலம்</span>
               <span className="text-xs">{fmt(rahuStart)} – {fmt(rahuEnd)}</span>
             </div>

@@ -356,10 +356,10 @@ export const JathagamReport = ({ result, interpretation, interpretationLoading }
               {doshams.map((d, i) => (
                 <div key={i} className={`parchment rounded-xl p-4 font-tamil ${d.present ? "ring-2 ring-destructive/40" : ""}`}>
                   <div className="flex items-start gap-2">
-                    <AlertTriangle className={`w-5 h-5 flex-shrink-0 mt-0.5 ${d.present ? "text-destructive" : "text-green-700"}`} />
+                    <AlertTriangle className={`w-5 h-5 flex-shrink-0 mt-0.5 ${d.present ? "text-destructive" : "text-success"}`} />
                     <div className="flex-1">
                       <div className="font-bold text-maroon-deep">{d.name}</div>
-                      <div className={`text-xs font-semibold mt-1 ${d.present ? "text-destructive" : "text-green-700"}`}>
+                      <div className={`text-xs font-semibold mt-1 ${d.present ? "text-destructive" : "text-success"}`}>
                         {d.present ? `உள்ளது (${d.severity})` : "இல்லை ✓"}
                       </div>
                       <div className="text-xs text-muted-foreground mt-2">{d.description}</div>
@@ -449,8 +449,8 @@ export const JathagamReport = ({ result, interpretation, interpretationLoading }
               </div>
               <div className="text-sm text-foreground/85 mb-3">{pp.nature}</div>
               <div className="grid grid-cols-2 gap-3 text-xs">
-                <div className="bg-green-50 p-2 rounded"><b className="text-green-700">நண்பர்கள்:</b> {pp.friends.join(", ") || "—"}</div>
-                <div className="bg-red-50 p-2 rounded"><b className="text-destructive">பகைவர்:</b> {pp.enemies.join(", ") || "—"}</div>
+                <div className="rounded bg-success/10 p-2"><b className="text-success">நண்பர்கள்:</b> {pp.friends.join(", ") || "—"}</div>
+                <div className="rounded bg-destructive/10 p-2"><b className="text-destructive">பகைவர்:</b> {pp.enemies.join(", ") || "—"}</div>
               </div>
             </div>
           </div>

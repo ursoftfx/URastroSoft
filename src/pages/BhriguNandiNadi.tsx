@@ -32,9 +32,9 @@ const UCHAM_NEECHAM: { key: string; tamil: string; uchamIdx: number; uchamDeg: n
 function planetStrength(key: string, rasiIndex: number): { label: string; cls: string } | null {
   const row = UCHAM_NEECHAM.find((r) => r.key === key);
   if (!row) return null;
-  if (rasiIndex === row.uchamIdx) return { label: "உச்சம்", cls: "text-emerald-700 bg-emerald-50 border-emerald-200" };
-  if (rasiIndex === row.neechamIdx) return { label: "நீச்சம்", cls: "text-red-700 bg-red-50 border-red-200" };
-  if (row.ownIdx.includes(rasiIndex)) return { label: "சுய ஸ்தானம்", cls: "text-amber-800 bg-amber-50 border-amber-200" };
+  if (rasiIndex === row.uchamIdx) return { label: "உச்சம்", cls: "text-success bg-success/10 border-success/30" };
+  if (rasiIndex === row.neechamIdx) return { label: "நீச்சம்", cls: "text-destructive bg-destructive/10 border-destructive/30" };
+  if (row.ownIdx.includes(rasiIndex)) return { label: "சுய ஸ்தானம்", cls: "text-gold-bright bg-gold/10 border-gold/30" };
   return null;
 }
 
@@ -405,7 +405,7 @@ const BhriguNandiNadi = () => {
           {/* ---------- Ucham / Neecham reference table ---------- */}
           <section aria-labelledby="bnn-ucham" className="mb-10">
             <div className="flex items-center gap-2 mb-4">
-              <TrendingUp className="w-5 h-5 text-emerald-700" />
+              <TrendingUp className="w-5 h-5 text-success" />
               <h2 id="bnn-ucham" className="font-tamil text-2xl font-bold text-maroon-deep">
                 உச்சம் & நீச்சம் — கிரக பல அட்டவணை
               </h2>
@@ -419,8 +419,8 @@ const BhriguNandiNadi = () => {
                 <thead className="bg-gradient-royal text-primary-foreground">
                   <tr>
                     <th className="px-3 py-2 text-left">கிரகம்</th>
-                    <th className="px-3 py-2 text-left text-emerald-100">உச்சம் (Exaltation)</th>
-                    <th className="px-3 py-2 text-left text-red-100">நீச்சம் (Debilitation)</th>
+                    <th className="px-3 py-2 text-left text-success">உச்சம் (Exaltation)</th>
+                    <th className="px-3 py-2 text-left text-destructive">நீச்சம் (Debilitation)</th>
                     <th className="px-3 py-2 text-left">சுய ராசி</th>
                   </tr>
                 </thead>
@@ -428,10 +428,10 @@ const BhriguNandiNadi = () => {
                   {UCHAM_NEECHAM.map((u) => (
                     <tr key={u.key} className="border-t border-gold/20">
                       <td className="px-3 py-2 font-bold text-maroon-deep">{u.tamil}</td>
-                      <td className="px-3 py-2 text-emerald-800">
+                      <td className="px-3 py-2 text-success">
                         {RASIS_TAMIL[u.uchamIdx]} <span className="text-xs text-muted-foreground">({u.uchamDeg}°)</span>
                       </td>
-                      <td className="px-3 py-2 text-red-800">
+                      <td className="px-3 py-2 text-destructive">
                         {RASIS_TAMIL[u.neechamIdx]} <span className="text-xs text-muted-foreground">({u.neechamDeg}°)</span>
                       </td>
                       <td className="px-3 py-2 text-foreground/80">
