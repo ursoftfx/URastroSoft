@@ -4,42 +4,42 @@
 @tailwind components;
 @tailwind utilities;
 
-/* AMMAN SOFTWARES — midnight dashboard design system */
+/* AMMAN SOFTWARES — pale-yellow screen theme with clean print output */
 
 @layer base {
   :root {
-    /* Shared midnight dashboard surfaces */
-    --background: 225 68% 7%;
-    --foreground: 42 60% 94%;
+    /* Soft yellow screen surfaces with high-contrast navy text */
+    --background: 48 100% 95%;
+    --foreground: 225 58% 13%;
 
-    --card: 222 58% 13%;
-    --card-foreground: 42 60% 94%;
+    --card: 48 100% 98%;
+    --card-foreground: 225 58% 13%;
 
-    --popover: 223 48% 19%;
-    --popover-foreground: 42 60% 94%;
+    --popover: 48 100% 99%;
+    --popover-foreground: 225 58% 13%;
 
-    --primary: 44 82% 55%;
-    --primary-foreground: 225 68% 7%;
+    --primary: 43 76% 36%;
+    --primary-foreground: 48 100% 98%;
 
-    --secondary: 223 48% 19%;
-    --secondary-foreground: 42 60% 94%;
+    --secondary: 47 82% 89%;
+    --secondary-foreground: 225 58% 15%;
 
-    --muted: 222 58% 13%;
-    --muted-foreground: 216 24% 76%;
+    --muted: 48 58% 90%;
+    --muted-foreground: 225 22% 37%;
 
     --accent: 169 62% 28%;
-    --accent-foreground: 42 60% 94%;
+    --accent-foreground: 48 100% 98%;
 
     --destructive: 0 78% 64%;
-    --destructive-foreground: 225 68% 7%;
+    --destructive-foreground: 48 100% 98%;
     --success: 145 62% 58%;
     --warning: 42 100% 68%;
     --info: 194 82% 68%;
     --highlight: 326 78% 68%;
 
-    --border: 44 52% 32%;
-    --input: 44 45% 28%;
-    --ring: 44 82% 55%;
+    --border: 43 42% 66%;
+    --input: 43 38% 62%;
+    --ring: 43 76% 36%;
 
     --radius: 0.5rem;
 
@@ -47,21 +47,24 @@
     --maroon: 350 75% 59%;
     --maroon-deep: 44 82% 55%;
     --maroon-glow: 350 75% 66%;
-    --gold: 45 90% 56%;
-    --gold-bright: 46 100% 72%;
-    --gold-deep: 42 80% 66%;
-    --cream: 222 45% 17%;
-    --ink: 225 68% 7%;
+    --gold: 44 82% 42%;
+    --gold-bright: 45 84% 47%;
+    --gold-deep: 41 76% 36%;
+    --cream: 48 100% 95%;
+    --ink: 225 58% 13%;
     --whatsapp: 142 70% 45%;
     --whatsapp-deep: 142 75% 35%;
 
-    /* Midnight dashboard palette */
-    --dashboard-night: 225 68% 7%;
-    --dashboard-panel: 222 58% 13%;
-    --dashboard-panel-raised: 223 48% 19%;
-    --dashboard-text: 42 60% 94%;
-    --dashboard-muted: 216 24% 76%;
-    --dashboard-line: 44 82% 55%;
+    /* Dashboard surfaces and text follow the light screen theme */
+    --dashboard-night: 48 100% 95%;
+    --dashboard-stage: 225 68% 7%;
+    --dashboard-panel: 48 100% 98%;
+    --dashboard-panel-raised: 47 82% 90%;
+    --dashboard-text: 225 58% 13%;
+    --dashboard-muted: 225 22% 37%;
+    --dashboard-tool-text: 42 60% 96%;
+    --dashboard-hero-gold: 46 100% 72%;
+    --dashboard-line: 43 64% 41%;
     --dashboard-red: 350 82% 42%;
     --dashboard-blue: 214 88% 40%;
     --dashboard-green: 133 72% 31%;
@@ -70,7 +73,7 @@
     --dashboard-cyan: 194 82% 36%;
     --dashboard-magenta: 326 78% 40%;
     --dashboard-teal: 169 78% 29%;
-    --dashboard-gold: 45 90% 42%;
+    --dashboard-gold: 43 82% 39%;
 
     /* Gradients */
     --gradient-royal: linear-gradient(135deg, hsl(var(--gold-deep)) 0%, hsl(var(--gold-bright)) 50%, hsl(var(--gold)) 100%);
@@ -79,45 +82,45 @@
     --gradient-temple: linear-gradient(135deg, hsl(var(--dashboard-night)) 0%, hsl(var(--dashboard-panel)) 100%);
 
     /* Shadows */
-    --shadow-royal: 0 20px 60px -20px hsl(var(--dashboard-night) / 0.9);
+    --shadow-royal: 0 20px 40px -20px hsl(var(--ink) / 0.2);
     --shadow-gold: 0 10px 36px -10px hsl(var(--gold) / 0.28);
-    --shadow-soft: 0 4px 20px -4px hsl(var(--dashboard-night) / 0.55);
+    --shadow-soft: 0 4px 20px -4px hsl(var(--ink) / 0.12);
     --shadow-inset: inset 0 1px 0 hsl(var(--gold) / 0.4), inset 0 -1px 0 hsl(var(--maroon) / 0.2);
 
     /* Transitions */
     --transition-elegant: cubic-bezier(0.65, 0, 0.35, 1);
     --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
 
-    --sidebar-background: 222 58% 13%;
-    --sidebar-foreground: 42 60% 94%;
-    --sidebar-primary: 44 82% 55%;
-    --sidebar-primary-foreground: 225 68% 7%;
-    --sidebar-accent: 223 48% 19%;
-    --sidebar-accent-foreground: 42 60% 94%;
-    --sidebar-border: 44 52% 32%;
-    --sidebar-ring: 44 82% 55%;
+    --sidebar-background: 48 100% 98%;
+    --sidebar-foreground: 225 58% 13%;
+    --sidebar-primary: 43 76% 36%;
+    --sidebar-primary-foreground: 48 100% 98%;
+    --sidebar-accent: 47 82% 89%;
+    --sidebar-accent-foreground: 225 58% 13%;
+    --sidebar-border: 43 42% 66%;
+    --sidebar-ring: 43 76% 36%;
   }
 
   .dark {
-    --background: 225 68% 7%;
-    --foreground: 42 60% 94%;
-    --card: 222 58% 13%;
-    --card-foreground: 42 60% 94%;
-    --popover: 223 48% 19%;
-    --popover-foreground: 42 60% 94%;
-    --primary: 44 82% 55%;
-    --primary-foreground: 225 68% 7%;
-    --secondary: 223 48% 19%;
-    --secondary-foreground: 42 60% 94%;
-    --muted: 222 58% 13%;
-    --muted-foreground: 216 24% 76%;
+    --background: 48 100% 95%;
+    --foreground: 225 58% 13%;
+    --card: 48 100% 98%;
+    --card-foreground: 225 58% 13%;
+    --popover: 48 100% 99%;
+    --popover-foreground: 225 58% 13%;
+    --primary: 43 76% 36%;
+    --primary-foreground: 48 100% 98%;
+    --secondary: 47 82% 89%;
+    --secondary-foreground: 225 58% 15%;
+    --muted: 48 58% 90%;
+    --muted-foreground: 225 22% 37%;
     --accent: 169 62% 28%;
-    --accent-foreground: 42 60% 94%;
+    --accent-foreground: 48 100% 98%;
     --destructive: 0 78% 64%;
-    --destructive-foreground: 225 68% 7%;
-    --border: 44 52% 32%;
-    --input: 44 45% 28%;
-    --ring: 44 82% 55%;
+    --destructive-foreground: 48 100% 98%;
+    --border: 43 42% 66%;
+    --input: 43 38% 62%;
+    --ring: 43 76% 36%;
   }
 }
 
@@ -382,7 +385,7 @@
     overflow: hidden;
     border: 1px solid hsl(var(--dashboard-line) / 0.86);
     border-radius: 6px;
-    color: hsl(var(--dashboard-text)) !important;
+    color: hsl(var(--dashboard-tool-text)) !important;
     text-align: left;
     white-space: normal;
     box-shadow: 0 2px 8px hsl(var(--dashboard-night) / 0.4);
@@ -424,14 +427,15 @@
   }
   .dashboard-more-icon { display: grid; width: 26px; height: 26px; flex: 0 0 auto; place-items: center; color: hsl(var(--dashboard-line)); }
   .dashboard-more-icon svg { width: 17px; height: 17px; }
-  .dashboard-stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; border: 1px solid hsl(var(--dashboard-line)); background: hsl(var(--dashboard-night)); }
-  .dashboard-stage::after { position: absolute; z-index: 1; right: 0; bottom: 0; left: 0; height: 103px; background: linear-gradient(0deg, hsl(var(--dashboard-night) / 0.96), transparent); content: ''; pointer-events: none; }
+  .dashboard-stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; border: 1px solid hsl(var(--dashboard-line)); background: hsl(var(--dashboard-stage)); }
+  .dashboard-stage::after { position: absolute; z-index: 1; right: 0; bottom: 0; left: 0; height: 103px; background: linear-gradient(0deg, hsl(var(--dashboard-stage) / 0.96), transparent); content: ''; pointer-events: none; }
   .dashboard-deity { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; }
-  .dashboard-hero-copy { position: absolute; z-index: 2; top: 8px; right: 8px; left: 8px; display: flex; flex-direction: column; align-items: center; gap: 1px; color: hsl(var(--dashboard-line)); text-align: center; text-shadow: 0 2px 6px hsl(var(--dashboard-night)); }
+  .dashboard-hero-copy { position: absolute; z-index: 2; top: 8px; right: 8px; left: 8px; display: flex; flex-direction: column; align-items: center; gap: 1px; color: hsl(var(--dashboard-hero-gold)); text-align: center; text-shadow: 0 2px 6px hsl(var(--dashboard-stage)); }
   .dashboard-hero-copy p { margin: 0; font-family: 'Cinzel', serif; font-size: 10px; font-weight: 700; }
   .dashboard-hero-copy h1 { margin: 0; font-size: 23px; font-weight: 800; line-height: 1.06; }
-  .dashboard-hero-copy strong { color: hsl(var(--dashboard-text)); font-family: 'Cormorant Garamond', serif; font-size: 18px; font-style: italic; line-height: 1.05; }
-  .dashboard-hero-copy span { color: hsl(var(--dashboard-text)); font-family: 'Cormorant Garamond', serif; font-size: 13px; font-weight: 700; }
+  .dashboard-hero-copy strong, .dashboard-hero-copy span { color: hsl(var(--dashboard-tool-text)); font-family: 'Cormorant Garamond', serif; }
+  .dashboard-hero-copy strong { font-size: 18px; font-style: italic; line-height: 1.05; }
+  .dashboard-hero-copy span { font-size: 13px; font-weight: 700; }
   .dashboard-toolbar { position: absolute; z-index: 2; right: 6px; bottom: 7px; left: 6px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
   .dashboard-toolbar-button {
     display: flex !important;
